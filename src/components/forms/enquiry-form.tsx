@@ -119,16 +119,17 @@ export function EnquiryForm({ mode }: { mode: Mode }) {
         {fields.map((f) => {
           const id = `${mode}-${f.k}`
           const err = errors[f.k]
-          const common = { id, name: f.k, value: values[f.k] ?? '', onChange: (e: React.ChangeEvent<HTMLInputElement & HTMLSelectElement & HTMLTextAreaElement>) => set(f.k, e.target.value), 'aria-invalid': !!err, 'aria-required': required[mode].includes(f.k), 'aria-describedby': err ? `${id}-err` : undefined, autoComplete: f.auto, placeholder: placeholders[mode][f.k] }
+          const common = { id, name: f.k, value: values[f.k] ?? '', onChange: (e: React.ChangeEvent<HTMLInputElement & HTMLSelectElement & HTMLTextAreaElement>) => set(f.k, e.target.value), 'aria-invalid': !!err, 'aria-required': required[mode].includes(f.k), 'aria-describedby': err ? `${id}-err` : undefined, autoComplete: f.auto }
+const ph = placeholders[mode][f.k]
           return (
             <label key={f.k} htmlFor={id} data-invalid={!!err} className={`field ${f.span ? 'sm:col-span-2' : ''}`}>
               <span>{labels[f.k]}{required[mode].includes(f.k) ? <span aria-hidden="true" className="text-royal"> *</span> : <span className="ml-1 text-[13px] font-medium text-slate">(optional)</span>}</span>
               {f.select ? (
-                <select {...common} placeholder={undefined}><option value="">Select your business type</option>{businessTypes.map((b) => <option key={b}>{b}</option>)}</select>
+                <select {...common}><option value="">Select your business type</option>{businessTypes.map((b) => <option key={b}>{b}</option>)}</select>
               ) : f.area ? (
-                <textarea {...common} rows={mode === 'partner' ? 5 : 4} maxLength={2000} />
+                <textarea {...common} placeholder={ph} rows={mode === 'partner' ? 5 : 4} maxLength={2000} />
               ) : (
-                <input {...common} type={f.type ?? 'text'} inputMode={f.mode} />
+                <input {...common} placeholder={ph} type={f.type ?? 'text'} inputMode={f.mode} />
               )}
               {err && <span id={`${id}-err`} className="err" role="alert"><AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />{err}</span>}
             </label>
