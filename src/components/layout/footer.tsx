@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, Linkedin, Facebook, Instagram, Mail, Phone, MapPin } from 'lucide-react'
+import { ArrowUpRight, Linkedin, Facebook, Instagram, Mail, MessageCircle, Phone, MapPin } from 'lucide-react'
 import { Logo } from './logo'
 import { company } from '@/data/company'
 import { footerCompany } from '@/data/navigation'
@@ -24,18 +24,19 @@ export function Footer() {
           <p className="mt-6 max-w-sm text-base leading-relaxed text-white/75">McASTRO PHARMA LLP is focused on a diverse pharmaceutical product portfolio across multiple therapeutic categories, built on quality, responsible business practices and long-term partnerships.</p>
           <ul className="mt-6 space-y-3 text-[16px]">
             {company.email && <li className="flex gap-3"><Mail className="mt-1 h-5 w-5 shrink-0 text-cyan" aria-hidden="true" /><a href={`mailto:${company.email}`} className="hover:text-cyan">{company.email}</a></li>}
+            {company.whatsapp && <li className="flex gap-3"><MessageCircle className="mt-1 h-5 w-5 shrink-0 text-cyan" aria-hidden="true" /><a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-cyan">WhatsApp: {company.whatsappDisplay}</a></li>}
             {company.phone && <li className="flex gap-3"><Phone className="mt-1 h-5 w-5 shrink-0 text-cyan" aria-hidden="true" /><a href={`tel:${company.phone}`} className="hover:text-cyan">{company.phone}</a></li>}
             {company.address && <li className="flex gap-3"><MapPin className="mt-1 h-5 w-5 shrink-0 text-cyan" aria-hidden="true" /><span>{company.address}</span></li>}
-            {!company.email && !company.phone && !company.address && <li className="leading-relaxed text-white/75">For business enquiries, please use our enquiry form and our team will respond.</li>}
+            {!company.email && !company.phone && !company.whatsapp && !company.address && <li className="leading-relaxed text-white/75">For business enquiries, please use our enquiry form and our team will respond.</li>}
           </ul>
-          <div className="mt-6 flex gap-2.5">
-            {social.map(({ k, I, label }) => {
-              const href = company.social[k]
-              return href
-                ? <a key={k} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="grid h-11 w-11 place-items-center rounded-lg border border-white/25 transition-colors hover:border-cyan hover:bg-white/10 hover:text-cyan"><I className="h-[18px] w-[18px]" /></a>
-                : <span key={k} aria-label={`${label} (coming soon)`} title="Coming soon" className="grid h-11 w-11 cursor-not-allowed place-items-center rounded-lg border border-white/10 text-white/30"><I className="h-[18px] w-[18px]" /></span>
-            })}
-          </div>
+          {social.some(({ k }) => company.social[k]) && (
+            <div className="mt-6 flex gap-2.5">
+              {social.map(({ k, I, label }) => {
+                const href = company.social[k]
+                return href ? <a key={k} href={href} aria-label={label} target="_blank" rel="noopener noreferrer" className="grid h-11 w-11 place-items-center rounded-lg border border-white/25 transition-colors hover:border-cyan hover:bg-white/10 hover:text-cyan"><I className="h-[18px] w-[18px]" /></a> : null
+              })}
+            </div>
+          )}
         </div>
 
         <nav aria-label="Footer – company">

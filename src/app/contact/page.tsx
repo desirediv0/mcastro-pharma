@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2, Handshake, Layers, Mail, MapPin, MessageSquareText, Phone } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Handshake, Layers, Mail, MapPin, MessageCircle, MessageSquareText, Phone } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
 import { EnquiryForm } from '@/components/forms/enquiry-form'
 import { Photo } from '@/components/ui/photo'
@@ -26,6 +26,7 @@ export default function Contact() {
   // Only verified details are ever shown; unverified ones stay hidden.
   const details = [
     company.email && { I: Mail, t: 'Email', v: <a className="text-royal underline-offset-4 hover:underline" href={`mailto:${company.email}`}>{company.email}</a> },
+    company.whatsapp && { I: MessageCircle, t: 'WhatsApp', v: <a className="text-royal underline-offset-4 hover:underline" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noopener noreferrer">{company.whatsappDisplay}</a> },
     company.phone && { I: Phone, t: 'Phone', v: <a className="text-royal underline-offset-4 hover:underline" href={`tel:${company.phone}`}>{company.phone}</a> },
     company.address && { I: MapPin, t: 'Address', v: company.address },
   ].filter(Boolean) as { I: typeof Mail; t: string; v: React.ReactNode }[]
@@ -59,7 +60,7 @@ export default function Contact() {
           </Stagger>
 
           {details.length > 0 && (
-            <ul className="mt-6 grid gap-6 md:grid-cols-3">
+            <ul className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {details.map(({ I, t, v }) => (
                 <li key={t} className="flex items-start gap-5 rounded-2xl bg-ice p-8 ring-1 ring-mist">
                   <I className="mt-1 h-7 w-7 shrink-0 text-cyan" aria-hidden="true" />

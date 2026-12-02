@@ -7,9 +7,10 @@ export const company = {
   shortName: 'McASTRO PHARMA',
   tagline: 'Advancing Healthcare Through Quality & Innovation',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.mcastropharma.com', // TODO: confirm production domain
-  email: null as string | null, // Not supplied. Set only a verified address; it then appears in the footer, contact page and structured data.
+  email: 'pharmamcastro@yahoo.co.in',
   phone: null as string | null,
-  whatsapp: null as string | null,
+  whatsapp: '919202362218', // 91 = India country code; displayed as +91 92023 62218
+  whatsappDisplay: '+91 92023 62218',
   address: null as string | null,
   /** Seen on the Excel price-list letterhead; NOT shown until the client confirms it is the registered/office address. */
   addressCandidate: '26, Usha Nagar, Gotri Road, Vadodara – 390020',
