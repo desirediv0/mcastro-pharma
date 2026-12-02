@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Handshake, Layers, ShieldCheck, TrendingUp } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Factory, FlaskConical, Handshake, Layers, MessageSquareText, ShieldCheck, TrendingUp } from 'lucide-react'
 import { Reveal, ImageReveal, Stagger, StaggerItem } from '../ui/motion'
 import { Photo } from '../ui/photo'
 import { CategoryPanel } from '../products/category-panel'
@@ -189,6 +189,38 @@ export function QualityBand() {
             </Reveal>
           </div>
         </div>
+      </div>
+    </section>
+  )
+}
+
+/** Manufacturing partnerships: copy supplied by the client. */
+export function ManufacturingBand() {
+  const points = [
+    { I: Factory, t: 'Trusted manufacturing partners', b: 'We collaborate with advanced, reliable, top-tier manufacturing facilities in India.' },
+    { I: MessageSquareText, t: 'Feedback from the field', b: 'Market feedback, particularly from doctors, and real-time data are shared with our manufacturing facilities.' },
+    { I: FlaskConical, t: 'Better formulations', b: 'Standard formulations are enhanced into more advanced versions, guided by doctor and patient feedback.' },
+  ]
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-b from-white to-ice py-14 lg:py-24">
+      <div className="wrap grid items-start gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+        <div>
+          <Reveal><p className="eyebrow">Manufacturing &amp; formulations</p></Reveal>
+          <Reveal delay={0.08}><h2 className={H2}>Built with India’s <em>most reliable manufacturing partners</em></h2></Reveal>
+          <Reveal delay={0.16}><p className={LEAD}>McASTRO has been collaborating with the most advanced, reliable and top-tier manufacturing facilities in India. With a diverse range of formulations in various forms addressing multiple therapeutic areas, ensuring the highest quality of our specialties has been our top priority.</p></Reveal>
+          <Reveal delay={0.22}><p className="mt-5 max-w-xl text-lg leading-relaxed text-slate lg:text-xl">Providing market feedback, particularly from doctors, and real-time data to the manufacturing facilities has enabled us to develop optimal formulations, especially for critical care products. Enhancing standard formulations to more advanced versions, while considering feedback from doctors and patients, has been a strength of McASTRO.</p></Reveal>
+          <Reveal delay={0.3}><Link href="/quality-production" className="btn btn-primary mt-9">Our Quality &amp; Production<ArrowRight aria-hidden="true" /></Link></Reveal>
+        </div>
+        <ul className="grid gap-4">
+          {points.map(({ I, t, b }, i) => (
+            <Reveal key={t} delay={0.12 + i * 0.08}>
+              <li className="group flex gap-5 rounded-2xl border border-mist bg-white p-6 shadow-[0_14px_36px_-24px_rgba(9,43,76,.3)] transition-all hover:-translate-y-1 hover:border-cyan/60 hover:shadow-[0_30px_60px_-30px_rgba(7,84,154,.45)] lg:p-8">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-royal to-cyan text-white"><I className="h-7 w-7" strokeWidth={1.6} aria-hidden="true" /></span>
+                <div><h3 className="font-display text-[1.5rem] leading-tight text-navy">{t}</h3><p className="mt-2 text-lg leading-relaxed text-slate">{b}</p></div>
+              </li>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </section>
   )

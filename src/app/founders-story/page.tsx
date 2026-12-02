@@ -24,32 +24,13 @@ export default function FoundersStory() {
       {/* The founder */}
       <section className="py-14 lg:py-20" aria-labelledby="founder-h">
         <div className="wrap">
-          <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-            <div className="lg:sticky lg:top-32 lg:self-start">
-              <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-gradient-to-br from-ice to-sky shadow-[0_40px_80px_-40px_rgba(9,43,76,.55)] ring-1 ring-mist">
-                {founder.photo ? (
-                  <img src={founder.photo} alt={founder.name ?? 'Founder of McASTRO PHARMA LLP'} className="h-full w-full object-cover" />
-                ) : (
-                  <div className="grid h-full place-items-center p-8 text-center">
-                    <div>
-                      <span className="mx-auto grid h-24 w-24 place-items-center rounded-full border-2 border-dashed border-royal/40 text-royal/60"><UserRound className="h-12 w-12" strokeWidth={1.2} aria-hidden="true" /></span>
-                      <p className="mt-5 text-[15px] font-semibold uppercase tracking-[.14em] text-royal/70">Founder photograph</p>
-                    </div>
-                  </div>
-                )}
-              </ImageReveal>
-              <div className="mt-5 rounded-2xl bg-navy p-6 text-white">
-                <p className="font-display text-2xl leading-tight">{founder.name ?? 'Our Founder'}</p>
-                <p className="mt-1 text-[15px] font-semibold uppercase tracking-[.12em] text-cyan">{founder.role}</p>
-              </div>
-            </div>
-
+          <div className="mx-auto max-w-4xl">
             <div>
               <Reveal><p className="eyebrow">Founder’s Story</p></Reveal>
               <Reveal delay={0.06}><h2 id="founder-h" className="h-display mt-5 text-[clamp(2.6rem,4.2vw,3.8rem)]">From the field to <em>founding McASTRO.</em></h2></Reveal>
               <Reveal delay={0.12}><p className="mt-6 text-xl leading-relaxed text-navy/85">{founder.lead}</p></Reveal>
 
-              <ul className="mt-8 grid grid-cols-2 gap-3">
+              <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {founder.highlights.map((h, i) => (
                   <Reveal key={h.v} delay={0.14 + i * 0.05}>
                     <li className="h-full rounded-2xl border border-mist bg-ice p-5">

@@ -1,5 +1,5 @@
 import { Hero } from '@/components/home/hero'
-import { CategoryShowcase, FeaturedProducts, FounderPreview, Intro, MilestonesStrip, PresenceBand, QualityBand, WhyChoose } from '@/components/home/sections'
+import { CategoryShowcase, FeaturedProducts, FounderPreview, Intro, ManufacturingBand, MilestonesStrip, PresenceBand, QualityBand, WhyChoose } from '@/components/home/sections'
 import { PartnerCTA } from '@/components/layout/partner-cta'
 import { pageMeta } from '@/lib/seo'
 
@@ -19,6 +19,7 @@ export default function Home() {
       <CategoryShowcase />
       <FeaturedProducts />
       <QualityBand />
+      <ManufacturingBand />
       <PresenceBand />
       <WhyChoose />
       <PartnerCTA />
