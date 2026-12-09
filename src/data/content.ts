@@ -61,13 +61,36 @@ export const presenceSections = [
   { title: 'Expansion Vision', body: 'We keep expanding area by area, together with our product basket and our team, and we welcome partners who would like McASTRO PHARMA in their region.', icon: 'trending' },
 ] as const
 
-export const qualitySections = [
-  { title: 'Quality Management & GMP', body: 'We work with manufacturing partners who follow Good Manufacturing Practices (GMP). Standard procedures, trained people and documented records are how quality is kept consistent from one batch to the next.' },
-  { title: 'Quality Assurance', body: 'Quality Assurance looks at the whole system: batch records, deviations and release approvals. It makes sure every product is made, checked and released the way it should be.' },
-  { title: 'Quality Control', body: 'Quality Control is the testing side. Raw materials, in-process samples and finished products are checked against defined specifications before a batch moves forward.' },
-  { title: 'Manufacturing Partners', body: 'Our products are made in India with reliable, established manufacturing partners. We work with them across oral solids, liquids and injectables, so each product comes from a facility suited to it.' },
-  { title: 'Records & Traceability', body: 'Clear batch records and labelling let every product be traced back to how and when it was made. This supports accountability, and it makes any query easier to resolve.' },
+export const qualityIntro = [
+  'At McASTRO PHARMA, quality is the foundation of a responsible pharmaceutical brand. We believe trust is built by getting the basics right every time: the right material, the right process, the right checks and the right information on every pack.',
+  'Quality matters at every stage of the journey, from sourcing and manufacturing to packing, delivery and the handling of any query afterwards. We work with established manufacturing partners in India who follow Good Manufacturing Practices (GMP), and we expect the same discipline from everyone in our supply chain.',
+  'Our aim is simple: every product that carries the McASTRO name should meet the quality standards that doctors, stockists and patients expect, batch after batch.',
 ]
+
+export const qualitySections = [
+  { title: 'Quality at every stage', body: 'Quality is not a final check. It starts with the choice of materials and partners, carries through production and packing, and continues through storage, delivery and after-sales support. Each stage has its own responsibility and its own record.' },
+  { title: 'GMP-focused manufacturing', body: 'Our products are made with reliable manufacturing partners across India. They work to Good Manufacturing Practices: clean and controlled facilities, calibrated equipment, trained people and written procedures that are followed every time.' },
+  { title: 'Quality Assurance', body: 'Quality Assurance looks after the system as a whole. It covers documented procedures, batch record review, handling of deviations and the final approval for release, so that a batch moves forward only when everything is in order.' },
+  { title: 'Quality Control', body: 'Quality Control is the testing side. Raw materials, in-process samples and finished products are checked against defined specifications. A result that does not meet the specification is investigated and acted upon, never ignored.' },
+  { title: 'Partner & vendor review', body: 'A product is only as reliable as the people who make it. We review our manufacturing and supply partners regularly and keep an open line with them, so that standards are maintained across the whole value chain.' },
+  { title: 'Records & traceability', body: 'Clear batch records and correct labelling make every product traceable: what it is made of, when it was made and where it went. This supports accountability and makes any question easier to answer.' },
+]
+
+export const qualityBenefits = [
+  { title: 'Fewer failures', body: 'Investing early in good systems costs far less than correcting problems later. Careful checks prevent rework, returns and delays.' },
+  { title: 'Stronger confidence', body: 'Doctors, chemists and distributors prefer to work with a brand they can rely on. Consistent quality is what earns that confidence.' },
+  { title: 'Responsible compliance', body: 'Following the applicable pharmaceutical rules and standards is part of doing business properly. It protects patients and protects our partners.' },
+]
+
+export const qualitySafety = {
+  title: 'Product safety & feedback',
+  body: [
+    'Patient safety comes first. We take every quality or safety-related query seriously, whether it comes from a doctor, a chemist, a stockist or a patient.',
+    'Any such query is recorded, shared with the manufacturing partner concerned and followed up until it is properly resolved. What we learn from each case is used to improve our processes.',
+    'Our field team is regularly reminded how important it is to listen to feedback and pass it on without delay.',
+  ],
+  points: ['Queries are recorded and reviewed', 'Passed to the manufacturing partner for investigation', 'Followed up with the person who raised them', 'Lessons used to improve processes'],
+}
 
 export const productionSteps = [
   { n: '01', title: 'Material verification', body: 'Raw and packaging materials are checked before use.' },

@@ -1,9 +1,9 @@
-import { CheckCircle2, ClipboardCheck, Factory, FileSearch, FlaskConical, ShieldCheck } from 'lucide-react'
+import { CheckCircle2, ClipboardCheck, Factory, FileSearch, FlaskConical, HeartPulse, Layers, ShieldCheck, Users } from 'lucide-react'
 import { PageHero } from '@/components/layout/page-hero'
 import { PartnerCTA } from '@/components/layout/partner-cta'
 import { Photo } from '@/components/ui/photo'
 import { ImageReveal, Reveal } from '@/components/ui/motion'
-import { productionSteps, qaVsQc, qualitySections } from '@/data/content'
+import { productionSteps, qaVsQc, qualityBenefits, qualityIntro, qualitySafety, qualitySections } from '@/data/content'
 import { photos } from '@/data/images'
 import { pageMeta } from '@/lib/seo'
 
@@ -13,11 +13,11 @@ export const metadata = pageMeta({
   path: '/quality-production',
 })
 
-const icons = [ShieldCheck, ClipboardCheck, FlaskConical, Factory, FileSearch]
+const icons = [Layers, Factory, ClipboardCheck, FlaskConical, Users, FileSearch]
 const stats = [
   { v: 'GMP', l: 'focused manufacturing partners' },
   { v: 'QA + QC', l: 'systems and testing together' },
-  { v: '5', l: 'stage production process' },
+  { v: '6', l: 'quality principles' },
   { v: 'India', l: 'made with trusted partners' },
 ]
 
@@ -37,11 +37,23 @@ export default function Quality() {
         </div>
       </section>
 
+      <section className="bg-white py-10 lg:py-14">
+        <div className="wrap grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-14">
+          <div>
+            <Reveal><p className="eyebrow">Our commitment</p></Reveal>
+            <Reveal delay={0.05}><h2 className="h-display mt-3 text-[clamp(1.9rem,2.8vw,2.7rem)]">Quality is the foundation of a responsible brand</h2></Reveal>
+          </div>
+          <div className="space-y-4 text-base leading-relaxed text-slate lg:text-[1.05rem]">
+            {qualityIntro.map((t, i) => <Reveal key={i} delay={i * 0.05}><p>{t}</p></Reveal>)}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-gradient-to-b from-white to-ice/70 py-10 lg:py-14">
         <div className="wrap grid items-start gap-8 lg:grid-cols-[5fr_7fr] lg:gap-12">
           <div className="lg:sticky lg:top-28">
             <Reveal><p className="eyebrow">What quality means here</p></Reveal>
-            <Reveal delay={0.05}><h2 className="h-display mt-3 text-[clamp(1.9rem,2.8vw,2.7rem)]">Five things we stand on</h2></Reveal>
+            <Reveal delay={0.05}><h2 className="h-display mt-3 text-[clamp(1.9rem,2.8vw,2.7rem)]">Six things we stand on</h2></Reveal>
             <Reveal delay={0.1}><p className="mt-3 max-w-md text-base leading-relaxed text-slate">Pharmaceutical quality is not one test. It is a chain of careful steps, and every link matters.</p></Reveal>
             <ImageReveal className="relative mt-6 hidden aspect-[4/3] overflow-hidden rounded-2xl shadow-[0_30px_60px_-35px_rgba(9,43,76,.55)] lg:block"><Photo photo={photos.qcLab} position="65% 45%" sizes="40vw" /></ImageReveal>
           </div>
@@ -82,6 +94,22 @@ export default function Quality() {
         </div>
       </section>
 
+      <section className="bg-gradient-to-b from-ice/70 to-white py-10 lg:py-14">
+        <div className="wrap">
+          <Reveal><p className="eyebrow">Ensuring quality</p></Reveal>
+          <Reveal delay={0.05}><h2 className="h-display mt-3 max-w-3xl text-[clamp(1.9rem,2.8vw,2.7rem)]">Why we keep investing in quality</h2></Reveal>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {qualityBenefits.map((b, i) => (
+              <Reveal key={b.title} delay={i * 0.06} className="rounded-2xl border border-royal/10 bg-white p-6">
+                <p className="font-display text-3xl text-accent">0{i + 1}</p>
+                <h3 className="mt-2 text-lg font-semibold text-navy">{b.title}</h3>
+                <p className="mt-2 text-[0.97rem] leading-relaxed text-slate">{b.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="on-dark relative isolate overflow-hidden bg-midnight py-10 lg:py-14">
         <div className="absolute inset-0 -z-10"><Photo photo={photos.cleanroom} position="center" sizes="100vw" className="opacity-15 mix-blend-luminosity" /></div>
         <div className="grid-lines absolute inset-0 -z-10 opacity-30" />
@@ -97,6 +125,24 @@ export default function Quality() {
               </Reveal>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="bg-white py-10 lg:py-14">
+        <div className="wrap grid items-start gap-8 lg:grid-cols-[7fr_5fr] lg:gap-12">
+          <div>
+            <Reveal><p className="eyebrow">Safety</p></Reveal>
+            <Reveal delay={0.05}><h2 className="h-display mt-3 text-[clamp(1.9rem,2.8vw,2.7rem)]">{qualitySafety.title}</h2></Reveal>
+            <div className="mt-4 space-y-4 text-base leading-relaxed text-slate lg:text-[1.05rem]">
+              {qualitySafety.body.map((t, i) => <Reveal key={i} delay={i * 0.05}><p>{t}</p></Reveal>)}
+            </div>
+          </div>
+          <Reveal className="rounded-2xl border border-royal/10 bg-ice/60 p-6">
+            <span className="grid size-11 place-items-center rounded-xl bg-royal text-white"><HeartPulse className="size-5" /></span>
+            <ul className="mt-4 space-y-3 text-base text-slate">
+              {qualitySafety.points.map((x) => <li key={x} className="flex items-start gap-2.5"><CheckCircle2 className="mt-1 size-4 shrink-0 text-accent" />{x}</li>)}
+            </ul>
+          </Reveal>
         </div>
       </section>
 
