@@ -244,41 +244,54 @@ export function PresenceBand() {
   )
 }
 
-/** Abstract animated network illustration (nodes and links). It does not depict real locations. */
+/** Stylised, animated network of the three states we work in. Positions are schematic, not a real map. */
 export function ConnectionMap() {
-  const dots = Array.from({ length: 15 * 17 }, (_, i) => ({ x: i % 17, y: Math.floor(i / 17) }))
-  const hubs = [[8.5, 4.5], [5, 8.5], [11.5, 8], [8, 11.5], [3.5, 5], [13, 4.5]]
-  const links: [number, number][] = []
-  hubs.forEach((_, i) => hubs.forEach((__, j) => { if (j > i && (i + j) % 2 === 0) links.push([i, j]) }))
+  const hubs = [
+    { name: 'Madhya Pradesh', since: 'Since 1999', x: 36, y: 30, r: 3.4, ly: -7.5 },
+    { name: 'Chhattisgarh', since: 'Since 1999', x: 72, y: 50, r: 2.8, ly: -6.5 },
+    { name: 'Maharashtra', since: 'Since 2017', x: 40, y: 74, r: 2.6, ly: 8.5 },
+  ]
+  const links: [number, number][] = [[0, 1], [0, 2], [1, 2]]
+  const sats = [[-11, -3], [-8, 8], [9, -9], [12, 5], [2, 12], [-3, -13]]
+  const bg = Array.from({ length: 13 * 11 }, (_, i) => ({ x: 4 + (i % 13) * 7.6, y: 4 + Math.floor(i / 13) * 8, i }))
   return (
-    <div className="net relative mx-auto aspect-[17/15] w-full max-w-2xl" role="img" aria-label="Illustration of a connected distribution network">
-      <svg viewBox="0 0 17 15" className="net-float h-full w-full overflow-visible">
-        {dots.map((d, i) => {
-          const dx = d.x - 8, dy = d.y - 7
-          const r = Math.sqrt(dx * dx * 0.8 + dy * dy)
-          if (r > 7.2) return null
-          const k = 1 - r / 7.2
-          return <circle key={i} className="net-dot" style={{ animationDelay: `${((i * 37) % 50) / 10}s` }} cx={d.x + 0.5} cy={d.y + 0.5} r={0.17 + k * 0.1} fill="#8cc9f2" fillOpacity={0.25 + k * 0.5} />
+    <div className="net relative mx-auto aspect-[10/9] w-full max-w-2xl" role="img" aria-label="Illustration of the McASTRO PHARMA network across Madhya Pradesh, Chhattisgarh and Maharashtra">
+      <svg viewBox="0 0 100 90" className="net-float h-full w-full overflow-visible">
+        {bg.map((d) => <circle key={d.i} className="net-dot" style={{ animationDelay: `${((d.i * 37) % 50) / 10}s` }} cx={d.x} cy={d.y} r=".45" fill="#8cc9f2" fillOpacity=".3" />)}
+        {links.map(([i, j], n) => {
+          const A = hubs[i], B = hubs[j]
+          return (
+            <g key={n}>
+              <line x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke="#8cc9f2" strokeOpacity=".4" strokeWidth=".35" />
+              <line className="net-flow" style={{ animationDelay: `${n * 0.5}s` }} x1={A.x} y1={A.y} x2={B.x} y2={B.y} stroke="#bfe3fa" strokeWidth=".5" strokeLinecap="round" strokeDasharray="1.6 7" />
+              <circle className="net-anim" r="1" fill="#fff">
+                <animateMotion dur={`${3.6 + n * 0.7}s`} begin={`${n * 0.9}s`} repeatCount="indefinite" path={`M${A.x} ${A.y} L${B.x} ${B.y}`} />
+              </circle>
+              <circle className="net-anim" r=".8" fill="#8cc9f2">
+                <animateMotion dur={`${4.2 + n * 0.5}s`} begin={`${n * 0.5 + 1.8}s`} repeatCount="indefinite" path={`M${B.x} ${B.y} L${A.x} ${A.y}`} />
+              </circle>
+            </g>
+          )
         })}
-        <g fill="none" strokeLinecap="round">
-          {links.map(([i, j], n) => {
-            const [x1, y1] = [hubs[i][0] + 0.5, hubs[i][1] + 0.5], [x2, y2] = [hubs[j][0] + 0.5, hubs[j][1] + 0.5]
-            return (
-              <g key={n}>
-                <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#8cc9f2" strokeOpacity=".35" strokeWidth=".08" />
-                <line className="net-flow" style={{ animationDelay: `${n * 0.35}s` }} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#bfe3fa" strokeOpacity=".95" strokeWidth=".11" strokeDasharray=".5 2.2" />
-                <circle className="net-anim" r=".16" fill="#fff">
-                  <animateMotion dur={`${3.2 + (n % 4) * 0.6}s`} begin={`${n * 0.4}s`} repeatCount="indefinite" path={`M${x1} ${y1} L${x2} ${y2}`} />
-                </circle>
-              </g>
-            )
-          })}
-        </g>
-        {hubs.map(([x, y], i) => (
-          <g key={i} className="net-hub" style={{ animationDelay: `${i * 0.5}s`, transformOrigin: `${x + 0.5}px ${y + 0.5}px` }}>
-            <circle className="net-ring" style={{ animationDelay: `${i * 0.5}s`, transformOrigin: `${x + 0.5}px ${y + 0.5}px` }} cx={x + 0.5} cy={y + 0.5} r=".5" fill="none" stroke="#8cc9f2" strokeWidth=".06" />
-            <circle cx={x + 0.5} cy={y + 0.5} r=".6" fill="#8cc9f2" fillOpacity=".22" />
-            <circle cx={x + 0.5} cy={y + 0.5} r=".26" fill="#fff" />
+        {hubs.map((h, i) => (
+          <g key={h.name}>
+            {sats.map(([dx, dy], k) => {
+              const sx = h.x + dx * (0.8 + (i % 2) * 0.15), sy = h.y + dy * 0.9
+              return (
+                <g key={k}>
+                  <line x1={h.x} y1={h.y} x2={sx} y2={sy} stroke="#8cc9f2" strokeOpacity=".3" strokeWidth=".25" />
+                  <circle className="net-dot" style={{ animationDelay: `${(k * 0.7 + i) % 4}s` }} cx={sx} cy={sy} r=".9" fill="#bfe3fa" />
+                </g>
+              )
+            })}
+            <circle className="net-ring" style={{ animationDelay: `${i * 0.9}s`, transformOrigin: `${h.x}px ${h.y}px` }} cx={h.x} cy={h.y} r={h.r} fill="none" stroke="#8cc9f2" strokeWidth=".35" />
+            <g className="net-hub" style={{ animationDelay: `${i * 0.5}s`, transformOrigin: `${h.x}px ${h.y}px` }}>
+              <circle cx={h.x} cy={h.y} r={h.r * 1.9} fill="#8cc9f2" fillOpacity=".2" />
+              <circle cx={h.x} cy={h.y} r={h.r} fill="#fff" />
+              <circle cx={h.x} cy={h.y} r={h.r * 0.45} fill="#07549A" />
+            </g>
+            <text x={h.x} y={h.y + h.ly} textAnchor="middle" fill="#fff" fontSize="3.6" fontWeight="700">{h.name}</text>
+            <text x={h.x} y={h.y + h.ly + 3.8} textAnchor="middle" fill="#bfe3fa" fontSize="2.7" fontWeight="600">{h.since}</text>
           </g>
         ))}
       </svg>
