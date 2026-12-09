@@ -62,11 +62,11 @@ export const presenceSections = [
 ] as const
 
 export const qualitySections = [
-  { title: 'Quality Commitment', body: 'Quality is an important part of pharmaceutical business responsibility. We value structured processes, attention to standards and a consistent focus on product quality.' },
-  { title: 'Production Processes', body: 'We believe in documented, repeatable production practices: defined procedures, verified materials and clear records, so that every batch is handled consistently.' },
-  { title: 'Quality Control', body: 'Quality control means checking materials and finished products against defined specifications, and acting on what the checks show.' },
-  { title: 'Manufacturing Standards', body: 'Responsible manufacturing practices and attention to product standards are essential to pharmaceutical excellence, and guide how we work with our manufacturing and supply partners.' },
-  { title: 'Continuous Improvement', body: 'We review our processes regularly and look for practical ways to do things better: more consistent, better documented and easier to verify.' },
+  { title: 'Quality Management & GMP', body: 'We work with manufacturing partners who follow Good Manufacturing Practices (GMP). Standard procedures, trained people and documented records are how quality is kept consistent from one batch to the next.' },
+  { title: 'Quality Assurance', body: 'Quality Assurance looks at the whole system: batch records, deviations and release approvals. It makes sure every product is made, checked and released the way it should be.' },
+  { title: 'Quality Control', body: 'Quality Control is the testing side. Raw materials, in-process samples and finished products are checked against defined specifications before a batch moves forward.' },
+  { title: 'Manufacturing Partners', body: 'Our products are made in India with reliable, established manufacturing partners. We work with them across oral solids, liquids and injectables, so each product comes from a facility suited to it.' },
+  { title: 'Records & Traceability', body: 'Clear batch records and labelling let every product be traced back to how and when it was made. This supports accountability, and it makes any query easier to resolve.' },
 ]
 
 export const productionSteps = [
@@ -75,6 +75,11 @@ export const productionSteps = [
   { n: '03', title: 'In-process checks', body: 'Quality checks are carried out at defined stages.' },
   { n: '04', title: 'Packaging & labelling', body: 'Products are packed and labelled with the correct information.' },
   { n: '05', title: 'Review & release', body: 'Products are released only after quality review.' },
+]
+
+export const qaVsQc = [
+  { k: 'QA', title: 'Quality Assurance', points: ['Systems and procedures', 'Batch record review', 'Deviation handling', 'Release approval'] },
+  { k: 'QC', title: 'Quality Control', points: ['Raw material testing', 'In-process checks', 'Finished product testing', 'Checks against specifications'] },
 ]
 
 export const partnerSections = [
